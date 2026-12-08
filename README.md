@@ -10,6 +10,7 @@ Plain HTML and CSS. There is no build step: GitHub Pages serves these files as t
 - `book/`, `how-to-think-about-politics/`: redirects from the old WordPress addresses, so existing links keep working
 - `assets/css/site.css`: all styling (colours and fonts are at the top)
 - `assets/img/`, `assets/papers/`: images and the PDFs that used to be hosted on WordPress
+- `assets/cv/Peter-Allen-CV.pdf`: your CV. To update it, replace this file with the new version, keeping the same name
 
 ## Editing
 Open the page's `index.html` in any text editor, change the text, then commit and push. To add a publication, copy one `<li>…</li>` line in `research/index.html`.
