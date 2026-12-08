@@ -1,0 +1,206 @@
+/* Peter Allen — site styles */
+
+:root {
+  --accent: #15487e;
+  --accent-hover: #0e3459;
+  --text: #4a4a4a;
+  --heading: #333;
+  --muted: #999;
+  --rule: #e2e2e2;
+  --page-bg: #f9f9f9;
+  --header-bg: #fff;
+  --footer-bg: #2d3339;
+  --footer-text: #8a97a5;
+  --serif: Merriweather, Georgia, serif;
+  --sans: Lato, "Helvetica Neue", Arial, sans-serif;
+  --content: 760px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--text);
+  background: var(--page-bg);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover, a:focus { color: var(--accent-hover); text-decoration: underline; }
+
+img { max-width: 100%; height: auto; display: block; }
+
+h1, h2, h3 {
+  font-family: var(--sans);
+  color: var(--heading);
+  line-height: 1.25;
+}
+
+p { margin: 0 0 1.25em; }
+
+.wrap {
+  max-width: var(--content);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.skip-link { position: absolute; left: -9999px; }
+.skip-link:focus { left: 1rem; top: 1rem; background: #fff; padding: .5rem 1rem; z-index: 10; }
+
+/* ---------- Header ---------- */
+
+.site-header {
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--rule);
+}
+.site-header .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem 1.5rem;
+  padding-top: 1.4rem;
+  padding-bottom: 1.4rem;
+}
+.site-title {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.site-title a { color: var(--heading); text-decoration: none; }
+
+.main-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.6rem;
+}
+.main-nav a {
+  font-family: var(--sans);
+  font-size: .8rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+}
+.main-nav a:hover,
+.main-nav a[aria-current="page"] { color: var(--accent); }
+
+/* ---------- Main ---------- */
+
+.site-main { flex: 1; padding: 3rem 0 4rem; }
+
+.page-title {
+  font-size: 2.2rem;
+  font-weight: 900;
+  margin: 0 0 2rem;
+}
+
+.section-label {
+  font-family: var(--sans);
+  font-size: .85rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-top: 1px solid var(--rule);
+  padding-top: 1.5rem;
+  margin: 2.5rem 0 1.25rem;
+}
+
+/* Home intro: photo + bio */
+.intro {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 2.25rem;
+  align-items: start;
+}
+.intro img { border-radius: 2px; }
+.intro h1 { font-size: 2.4rem; font-weight: 900; margin: 0 0 .25rem; }
+.intro .role {
+  font-family: var(--sans);
+  font-size: 1.05rem;
+  color: var(--muted);
+  margin-bottom: 1.25rem;
+}
+
+.quick-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.quick-links li { margin-bottom: .4rem; }
+.quick-links li::before { content: "→ "; color: var(--muted); }
+
+/* Books */
+.book {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  gap: 2rem;
+  margin-bottom: 2.5rem;
+}
+.book h2 { margin: 0 0 .75rem; font-size: 1.4rem; }
+.covers { display: flex; flex-direction: column; gap: .75rem; }
+.covers img { box-shadow: 0 1px 4px rgba(0,0,0,.15); }
+
+blockquote {
+  margin: 0 0 1.5rem;
+  padding: 0 0 0 1.25rem;
+  border-left: 3px solid var(--accent);
+  font-style: italic;
+}
+blockquote footer {
+  font-style: normal;
+  font-family: var(--sans);
+  font-size: .85rem;
+  color: var(--muted);
+  margin-top: .4rem;
+}
+
+/* Publications */
+.pub-list { list-style: none; padding: 0; margin: 0; }
+.pub-list li { margin-bottom: 1.1rem; }
+.pub-list span.title { color: var(--heading); }
+.pub-list .tag {
+  font-family: var(--sans);
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  padding: 0 .35rem;
+  margin-left: .35rem;
+  white-space: nowrap;
+}
+
+
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  background: var(--footer-bg);
+  color: var(--footer-text);
+  font-family: var(--sans);
+  font-size: .85rem;
+  padding: 1.75rem 0;
+}
+.site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.5rem; }
+.site-footer a { color: #c4ced8; }
+
+@media (max-width: 640px) {
+  .intro, .book { grid-template-columns: 1fr; }
+  .intro img { max-width: 200px; }
+  .covers { flex-direction: row; max-width: 320px; }
+  .page-title, .intro h1 { font-size: 1.9rem; }
+}
